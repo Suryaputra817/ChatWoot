@@ -1,18 +1,19 @@
-import React from 'react'
+import { useState } from 'react'
 import Sidebar from '../components/Sidebar'
 import ChatContainer from '../components/ChatContainer'
 import RightSidebar from '../components/RightSidebar'
 
 const HomePage = () => {
-  const [selectedChat, setSelectedChat] = React.useState(false)
+  const [selectedChat, setSelectedChat] = useState(null)
+
   return (
-    <div className='border w-full h-screen sm:px-[15%] sm:py-[5%]'>
-      <div className={` backdrop-blur-xl border-2 border-gray-600 rounded-2xl overflow-hidden h-full grid grid-cols-1 relative ${selectedChat ? 'md:grid-cols-[1fr_1.5fr_1fr] xl:grid-cols-[1fr_2fr_1fr]' : 'md:grid-cols-2'}`} >
+    <main className='h-screen w-full p-0 text-white sm:px-[5%] sm:py-[4%] xl:px-[12%]'>
+      <div className={`h-full overflow-hidden border border-white/10 bg-[#070d1f]/70 shadow-2xl shadow-black/30 backdrop-blur-xl sm:rounded-2xl md:grid ${selectedChat ? 'md:grid-cols-[290px_minmax(0,1fr)] lg:grid-cols-[290px_minmax(0,1fr)_290px] xl:grid-cols-[320px_minmax(0,1fr)_320px]' : 'md:grid-cols-[320px_minmax(0,1fr)]'}`} >
         <Sidebar selectedChat={selectedChat} setSelectedChat={setSelectedChat} />
-        <ChatContainer />
-        <RightSidebar />
+        <ChatContainer selectedChat={selectedChat} setSelectedChat={setSelectedChat} />
+        <RightSidebar selectedChat={selectedChat} />
       </div>
-    </div>
+    </main>
   )
 }
 

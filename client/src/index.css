@@ -4,6 +4,15 @@
 *{
     font-family: "Outfit", sans-serif;
 }
+html,
+body,
+#root{
+  min-height: 100%;
+}
+body{
+  margin: 0;
+  background: #070d1f;
+}
 ::-webkit-scrollbar{
   display: none;
 }
